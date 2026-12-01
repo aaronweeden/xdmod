@@ -44,7 +44,8 @@
                 "common/staging/resource-allocation-type.json",
                 "common/staging/resource.json",
                 "common/staging/union-user-pi-resource.json",
-                "common/staging/union-user-pi.json",
+                "common/staging/people.json",
+                "common/staging/system-accounts.json",
                 "common/staging/user-pi-resource.json",
                 "jobs/staging/job.json",
                 "storage/staging/mountpoint.json",
@@ -199,7 +200,7 @@
     "staging-ingest-jobs": [
         {
             "name": "pi-resource",
-            "description": "Ingest job PI/Resource permutations",
+            "description": "Ingest job PI/Resource combinations",
             "definition_file": "jobs/staging/pi-resource.json"
         },
         {
@@ -208,28 +209,28 @@
             "definition_file": "jobs/staging/pi.json"
         },
         {
-            "name": "union-user-pi--pi",
-            "description": "Ingest job PIs (combined with users)",
-            "definition_file": "jobs/staging/union-user-pi--pi.json"
-        },
-        {
-            "name": "union-user-pi--user",
-            "description": "Ingest job users (combined with PIs)",
-            "definition_file": "jobs/staging/union-user-pi--user.json"
-        },
-        {
             "name": "union-user-pi-resource--pi",
-            "description": "Ingest job PI/Resource permutations (combined with User/Resource permutations)",
+            "description": "Ingest job PI/Resource combinations (combined with User/Resource combinations)",
             "definition_file": "jobs/staging/union-user-pi-resource--pi.json"
         },
         {
             "name": "union-user-pi-resource--user",
-            "description": "Ingest job User/Resource permutations (combined with PI/Resource permutations)",
+            "description": "Ingest job User/Resource combinations (combined with PI/Resource combinations)",
             "definition_file": "jobs/staging/union-user-pi-resource--user.json"
         },
         {
+            "name": "people",
+            "description": "Add people for new resource+username combinations",
+            "definition_file": "jobs/common/people.json"
+        },
+        {
+            "name": "system-accounts",
+            "description": "Create mapping between resources+usernames and people",
+            "definition_file": "jobs/common/system-accounts.json"
+        },
+        {
             "name": "user-pi-resource",
-            "description": "Ingest job User/PI/Resource permutations",
+            "description": "Ingest job User/PI/Resource combinations",
             "definition_file": "jobs/staging/user-pi-resource.json"
         },
         {
@@ -283,7 +284,7 @@
         },
         {
             "name": "pi-resource",
-            "description": "Ingest storage PI/Resource permutations",
+            "description": "Ingest storage PI/Resource combinations",
             "definition_file": "storage/staging/pi-resource.json"
         },
         {
@@ -297,28 +298,23 @@
             "definition_file": "storage/staging/resource.json"
         },
         {
-            "name": "union-user-pi--pi",
-            "description": "Ingest storage PIs (combined with users)",
-            "definition_file": "storage/staging/union-user-pi--pi.json"
-        },
-        {
-            "name": "union-user-pi--user",
-            "description": "Ingest storage users (combined with PIs)",
-            "definition_file": "storage/staging/union-user-pi--user.json"
-        },
-        {
             "name": "union-user-pi-resource--pi",
-            "description": "Ingest storage PI/Resource permutations (combined with User/Resource permutations)",
+            "description": "Ingest storage PI/Resource combinations (combined with User/Resource combinations)",
             "definition_file": "storage/staging/union-user-pi-resource--pi.json"
         },
         {
             "name": "union-user-pi-resource--user",
-            "description": "Ingest storage User/Resource permutations (combined with PI/Resource permutations)",
+            "description": "Ingest storage User/Resource combinations (combined with PI/Resource combinations)",
             "definition_file": "storage/staging/union-user-pi-resource--user.json"
         },
         {
+            "name": "people",
+            "description": "Add new people mapped to new combinations of user/PI + resource",
+            "definition_file": "jobs/common/people.json"
+        },
+        {
             "name": "user-pi-resource",
-            "description": "Ingest storage User/PI/Resource permutations",
+            "description": "Ingest storage User/PI/Resource combinations",
             "definition_file": "storage/staging/user-pi-resource.json"
         }
     ]

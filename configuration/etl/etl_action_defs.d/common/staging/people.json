@@ -1,0 +1,27 @@
+{
+    "table_definition": {
+        "$ref": "${table_definition_dir}/common/staging/people.json#/table_definition"
+    },
+    "source_query": {
+        "records": {
+            "union_user_pi_resource_id": "uupr.union_user_pi_resource_id"
+        },
+        "joins": [
+            {
+                "name": "staging_union_user_pi_resource",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "uupr"
+            },
+            {
+                "name": "staging_system_accounts",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "sa",
+                "type": "LEFT",
+                "on": "uupr.union_user_pi_resource_id = sa.id"
+            }
+        ],
+        "where": [
+            "sa.id IS NULL"
+        ]
+    }
+}

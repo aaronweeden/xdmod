@@ -298,7 +298,7 @@ function updatePeople(array $people)
  * Create a person in the HPcDB.
  *
  * A person may correspond to a user or PI.  Since a person's person_id
- * originates in mod_shredder.staging_union_user_pi, an entry will be
+ * originates in mod_shredder.staging_people, an entry will be
  * added to that table as well.
  *
  * @param string $username The person's username.

@@ -6,7 +6,7 @@
         "records": {
             "system_account_id": "uupr.union_user_pi_resource_id",
             "resource_id": "r.resource_id",
-            "person_id": "uup.union_user_pi_id",
+            "person_id": "sp.person_id",
             "username": "uup.union_user_pi_name",
             "ts": "UNIX_TIMESTAMP()"
         },
@@ -17,11 +17,10 @@
                 "alias": "uupr"
             },
             {
-                "type": "INNER",
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_union_user_pi",
-                "alias": "uup",
-                "on": "uupr.union_user_pi_name = uup.union_user_pi_name"
+                "name": "staging_people",
+                "alias": "sp",
+                "on": "uupr.union_user_pi_resource_id = sp.union_user_pi_resource_id"
             },
             {
                 "type": "INNER",
@@ -30,6 +29,9 @@
                 "alias": "r",
                 "on": "uupr.resource_name = r.resource_name"
             }
+        ],
+        "where": [
+            "sp.merged_into_person_id IS NULL"
         ]
     }
 }

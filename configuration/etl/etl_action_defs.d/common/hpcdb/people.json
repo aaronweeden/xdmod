@@ -5,21 +5,30 @@
     "source_query": {
         "records": {
             "person_id": "uup.union_user_pi_id",
-            "last_name": "COALESCE(p.last_name, uup.union_user_pi_name)"
+            "last_name": "COALESCE(p.last_name, uupr.union_user_pi_name)"
         },
         "joins": [
             {
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_union_user_pi",
-                "alias": "uup"
+                "name": "staging_people",
+                "alias": "sp"
+            },
+            {
+                "schema": "${SOURCE_SCHEMA}",
+                "name": "staging_union_user_pi_resource",
+                "alias": "uupr",
+                "on": "sp.union_user_pi_resource_id = uupr.union_user_pi_resource_id"
             },
             {
                 "type": "LEFT OUTER",
                 "schema": "${DESTINATION_SCHEMA}",
                 "name": "hpcdb_people",
                 "alias": "p",
-                "on": "uup.union_user_pi_id = p.person_id"
+                "on": "sp.person_id = p.person_id"
             }
+        ],
+        "where": [
+            "sp.merged_into_person_id IS NULL"
         ]
     }
 }

@@ -1,0 +1,39 @@
+{
+    "table_definition": {
+        "name": "staging_system_accounts",
+        "engine": "InnoDB",
+        "comment": "Staging table for system accounts",
+        "columns": [
+            {
+                "name": "system_account_id",
+                "type": "int(11)",
+                "nullable": false,
+                "extra": "auto_increment",
+                "comment": "This is where system account IDs originate in Open XDMoD"
+            },
+            {
+                "name": "resource_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "person_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "username",
+                "type": "varchar(255)",
+                "nullable": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "PRIMARY",
+                "columns": [
+                    "system_account_id"
+                ]
+            }
+        ]
+    }
+}

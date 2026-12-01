@@ -1,0 +1,42 @@
+{
+    "table_definition": {
+        "name": "staging_people",
+        "engine": "InnoDB",
+        "comment": "Staging table for people",
+        "columns": [
+            {
+                "name": "person_id",
+                "type": "int(11)",
+                "nullable": false,
+                "extra": "auto_increment",
+                "comment": "This is where person IDs originate in Open XDMoD"
+            },
+            {
+                "name": "union_user_pi_resource_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "ID of the row in staging_union_user_pi_resource from which this person was originally created"
+            },
+            {
+                "name": "merged_into_person_id",
+                "type": "int(11)",
+                "nullable": true,
+                "comment": "ID of the person that this person was merged into"
+            }
+        ],
+        "indexes": [
+            {
+                "name": "PRIMARY",
+                "columns": [
+                    "person_id"
+                ]
+            },
+            {
+                "name": "idx_merged_into_person_id",
+                "columns": [
+                    "merged_into_person_id"
+                ]
+            }
+        ]
+    }
+}
