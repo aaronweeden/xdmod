@@ -39,7 +39,6 @@
                 "common/hpcdb/people.json",
                 "common/hpcdb/allocation-breakdown.json",
                 "common/hpcdb/allocations-on-resources.json",
-                "common/hpcdb/email-addresses.json",
                 "common/hpcdb/fields-of-science.json",
                 "common/hpcdb/people-on-accounts-history.json",
                 "common/hpcdb/requests.json",
@@ -159,11 +158,6 @@
             "name": "allocations-on-resources",
             "description": "Ingest allocations on resources data",
             "definition_file": "common/hpcdb/allocations-on-resources.json"
-        },
-        {
-            "name": "email-addresses",
-            "description": "Ingest email addresses",
-            "definition_file": "common/hpcdb/email-addresses.json"
         },
         {
             "name": "principal-investigators",

@@ -296,7 +296,7 @@ SQL;
      *
      * The first and last name are given priority in the search.  They
      * are required and their values must be at least a substring of the
-     * values in the database.  An email address and organization may
+     * values in the database.  An organization may
      * also be also be provided to disambiguate users with the same
      * name.  If an exact match is found it will be the only result
      * returned as a single element in the results and marked as such,
@@ -312,12 +312,11 @@ SQL;
      * are used in the search and all match.
      *
      * @param array $searchCrit Array containing search criteria, valid
-     *     keys are "first_name", "last_name", "email_address" and
-     *     "organization".
+     *     keys are "first_name", "last_name", and "organization".
      *
      * @return array Array of arrays containing the search results. The
      *     inner arrays have keys "person_id", "person_name",
-     *     "first_name", "last_name", "email_address",
+     *     "first_name", "last_name",
      *     "organization_id", "organization" and "exact_match".
      */
     public function searchUsers(array $searchCrit)
@@ -332,7 +331,6 @@ SQL;
         // These are not used in the SQL query.  They are only used to
         // check if the user is an exact match.
         $secondaryCriteria = array(
-            'email_address',
             'organization',
         );
 
@@ -362,7 +360,6 @@ SQL;
                 CONCAT(p.last_name, ', ', p.first_name) AS person_name,
                 p.first_name,
                 p.last_name,
-                p.email_address,
                 o.id AS organization_id,
                 o.name AS organization
             FROM person p

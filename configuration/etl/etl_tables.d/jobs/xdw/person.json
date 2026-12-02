@@ -76,11 +76,6 @@
                 "nullable": true
             },
             {
-                "name": "email_address",
-                "type": "varchar(200)",
-                "nullable": true
-            },
-            {
                 "name": "ts",
                 "type": "datetime",
                 "nullable": true
