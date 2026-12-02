@@ -44,8 +44,8 @@
                 "common/staging/resource-allocation-type.json",
                 "common/staging/resource.json",
                 "common/staging/union-user-pi-resource.json",
-                "common/staging/people.json",
-                "common/staging/system-accounts.json",
+                "common/staging/person.json",
+                "common/staging/system-account.json",
                 "common/staging/user-pi-resource.json",
                 "jobs/staging/job.json",
                 "storage/staging/mountpoint.json",
@@ -219,14 +219,14 @@
             "definition_file": "jobs/staging/union-user-pi-resource--user.json"
         },
         {
-            "name": "people",
+            "name": "person",
             "description": "Add people for new resource+username combinations",
-            "definition_file": "jobs/common/staging/people.json"
+            "definition_file": "jobs/common/staging/person.json"
         },
         {
-            "name": "system-accounts",
+            "name": "system-account",
             "description": "Create mapping between resources+usernames and people",
-            "definition_file": "jobs/common/staging/system-accounts.json"
+            "definition_file": "jobs/common/staging/system-account.json"
         },
         {
             "name": "user-pi-resource",

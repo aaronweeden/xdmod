@@ -5,7 +5,7 @@
     "source_query": {
         "records": {
             "allocation_breakdown_id": "upr.user_pi_resource_id",
-            "person_id": "uup.union_user_pi_id",
+            "person_id": "sa.person_id",
             "allocation_id": "pr.pi_resource_id",
             "percentage": "100"
         },
@@ -23,11 +23,10 @@
                 "on": "upr.pi_name = pr.pi_name AND upr.resource_name = pr.resource_name"
             },
             {
-                "type": "INNER",
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_union_user_pi",
-                "alias": "uup",
-                "on": "upr.user_name = uup.union_user_pi_name"
+                "name": "staging_system_account",
+                "alias": "sa",
+                "on": "upr.pi_name = sa.username AND upr.resource_name = sa.resource_name"
             }
         ]
     }
