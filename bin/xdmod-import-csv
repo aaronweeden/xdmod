@@ -254,7 +254,7 @@ function updateCloudProjectToPI(array $piToProject){
  * A person may correspond to a user or PI.
  *
  * @param array $people Array of arrays with:
- *    - username(s) (or groupname(s)) paired with resource(s)
+ *    - username (or groupname)
  *    - first name
  *    - last name
  */
@@ -278,45 +278,18 @@ function updatePeople(array $people)
             continue;
         }
 
-        list($allUsernames, $firstName, $lastName) = $person;
+        list($username, $firstName, $lastName) = $person;
 
         $personOrganization = array_key_exists(3, $person) ? $person[3] : null;
         $personOrganizationId = array_key_exists($personOrganization, $organizations) ? $organizations[$personOrganization] : -1;
 
         $lowerUsername = strtolower($username);
 
-        $personExists = false;
-        foreach (explode('|', $allUsernames) as $usernameAndResources) {
-            if (substr_count($usernameAndResources, ':') !== 1) {
-                $logger->critical(
-                    "Error: username string does not contain required `:` separator: $usernameAndResources"
-                );
-                exit(1);
-            }
-            [$username, $resources] = explode(':', $usernameAndResources);
-            if (str_contains($username, '+')) {
-                $logger->critical(
-                    "Error: username cannot contain `+` character: $username"
-                );
-                exit(1);
-            }
-            if (!isset($personIdForUsername[$lowerUsername])) {
-                create
-            }
-            foreach (explode('+', $resources) as $resource) {
-                if (isset($personIdForUsername[$lowerUsername][$resource])) {
-                    if (!$personExists) {
-                        $personId = $personIdForUsername[$lowerUsername][$resource];
-                        updatePerson($personId, $firstName, $lastName, $personOrganizationId);
-                        $personExists = true;
-                    }
-                } else {
-                    createSystemAccount($personId, $resource, $username);
-                }
-            }
-        }
-        if (!$personExists) {
-            createPerson($firstName, $lastName, $personOrganizationId);
+        if (isset($personIdForUsername[$lowerUsername])) {
+            $personId = $personIdForUsername[$lowerUsername];
+            updatePerson($personId, $firstName, $lastName, $personOrganizationId);
+        } else {
+            createPerson($username, $firstName, $lastName, $personOrganizationId);
         }
     }
 }
@@ -414,60 +387,6 @@ function updatePerson($personId, $firstName, $lastName, $organizationId)
             'organization_id' => $organizationId
         )
     );
-}
-
-/**
- * Create a system account in the HPcDB.
- *
- * A person may correspond to a user or PI.  Since a person's person_id
- * originates in mod_shredder.staging_union_user_pi, an entry will be
- * added to that table as well.
- *
- * @param string $username The person's username.
- * @param string $firstName The person's first name.
- * @param string $lastName The person's last name.
- *
- * @return int The person's HPcDB person_id.
- */
-function createPerson($username, $firstName, $lastName, $organizationId)
-{
-    global $db, $shredderDb, $logger;
-
-    $logger->debug('Creating person',
-        [
-            'username' => $username,
-            'first_name' => $firstName,
-            'last_name' => $lastName,
-            'organization_id' => $organizationId
-        ]
-    );
-
-    $sql = "
-        REPLACE INTO staging_union_user_pi SET
-            union_user_pi_name = :username
-    ";
-
-    $personId = $shredderDb->insert($sql, array('username' => $username));
-
-    $sql = "
-        INSERT INTO hpcdb_people SET
-            organization_id = :organization_id,
-            person_id = :person_id,
-            first_name = :first_name,
-            last_name = :last_name
-    ";
-
-    $db->execute(
-        $sql,
-        array(
-            'person_id'  => $personId,
-            'first_name' => $firstName,
-            'last_name'  => $lastName,
-            'organization_id' => $organizationId
-        )
-    );
-
-    return $personId;
 }
 
 /**
@@ -771,8 +690,9 @@ function updatePersonHierarchyItem($personId, $hierarchyId)
 }
 
 /**
- * @return array two-dimensional: first dimension is username, second is
- *               resource_code. Value is person_id.
+ * Returns mapping from username to person_id.
+ *
+ * @return array Keys are usernames and values are person_id's.
  */
 function getPersonIdUsernameMappings()
 {
@@ -780,20 +700,14 @@ function getPersonIdUsernameMappings()
 
     $logger->debug('Querying system accounts');
 
-    $sql = <<<SQL
-        SELECT person_id, username, resource_code
-        FROM hpcdb_system_accounts hsa
-        JOIN hpcdb_resources hr ON hsa.resource_id = hr.resource_id
-SQL;
+    $sql = "SELECT person_id, username FROM hpcdb_system_accounts";
     $users = $db->query($sql);
 
     $personIdForUsername = array();
 
     foreach ($users as $user) {
         $lowerUsername = strtolower($user['username']);
-        $personIdForUsername[$lowerUsername] = [
-            $user['resource_code'] => $user['person_id']
-        ];
+        $personIdForUsername[$lowerUsername] = $user['person_id'];
     }
 
     return $personIdForUsername;
