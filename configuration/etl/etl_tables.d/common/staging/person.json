@@ -1,6 +1,6 @@
 {
     "table_definition": {
-        "name": "staging_people",
+        "name": "staging_person",
         "engine": "InnoDB",
         "comment": "Staging table for people",
         "columns": [
@@ -12,7 +12,7 @@
                 "comment": "This is where person IDs originate in Open XDMoD"
             },
             {
-                "name": "union_user_pi_resource_id",
+                "name": "initial_union_user_pi_resource_id",
                 "type": "int(11)",
                 "nullable": false,
                 "comment": "ID of the row in staging_union_user_pi_resource from which this person was originally created"

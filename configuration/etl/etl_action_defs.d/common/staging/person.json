@@ -1,10 +1,10 @@
 {
     "table_definition": {
-        "$ref": "${table_definition_dir}/common/staging/people.json#/table_definition"
+        "$ref": "${table_definition_dir}/common/staging/person.json#/table_definition"
     },
     "source_query": {
         "records": {
-            "union_user_pi_resource_id": "uupr.union_user_pi_resource_id"
+            "initial_union_user_pi_resource_id": "uupr.union_user_pi_resource_id"
         },
         "joins": [
             {
@@ -17,11 +17,11 @@
                 "schema": "${SOURCE_SCHEMA}",
                 "alias": "sa",
                 "type": "LEFT",
-                "on": "uupr.union_user_pi_resource_id = sa.id"
+                "on": "uupr.union_user_pi_resource_id = sa.system_account_id"
             }
         ],
         "where": [
-            "sa.id IS NULL"
+            "sa.system_account_id IS NULL"
         ]
     }
 }

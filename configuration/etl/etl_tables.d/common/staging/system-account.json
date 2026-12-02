@@ -1,6 +1,6 @@
 {
     "table_definition": {
-        "name": "staging_system_accounts",
+        "name": "staging_system_account",
         "engine": "InnoDB",
         "comment": "Staging table for system accounts",
         "columns": [
@@ -24,6 +24,8 @@
             {
                 "name": "username",
                 "type": "varchar(255)",
+                "charset": "utf8",
+                "collation": "utf8_unicode_ci",
                 "nullable": false
             }
         ],

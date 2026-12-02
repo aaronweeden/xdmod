@@ -221,12 +221,12 @@
         {
             "name": "people",
             "description": "Add people for new resource+username combinations",
-            "definition_file": "jobs/common/people.json"
+            "definition_file": "jobs/common/staging/people.json"
         },
         {
             "name": "system-accounts",
             "description": "Create mapping between resources+usernames and people",
-            "definition_file": "jobs/common/system-accounts.json"
+            "definition_file": "jobs/common/staging/system-accounts.json"
         },
         {
             "name": "user-pi-resource",

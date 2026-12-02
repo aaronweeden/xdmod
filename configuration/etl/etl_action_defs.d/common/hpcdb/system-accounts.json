@@ -4,34 +4,18 @@
     },
     "source_query": {
         "records": {
-            "system_account_id": "uupr.union_user_pi_resource_id",
-            "resource_id": "r.resource_id",
-            "person_id": "sp.person_id",
-            "username": "uup.union_user_pi_name",
+            "system_account_id": "sa.system_account_id",
+            "resource_id": "sa.resource_id",
+            "person_id": "sa.person_id",
+            "username": "sa.username",
             "ts": "UNIX_TIMESTAMP()"
         },
         "joins": [
             {
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_union_user_pi_resource",
-                "alias": "uupr"
-            },
-            {
-                "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_people",
-                "alias": "sp",
-                "on": "uupr.union_user_pi_resource_id = sp.union_user_pi_resource_id"
-            },
-            {
-                "type": "INNER",
-                "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_resource",
-                "alias": "r",
-                "on": "uupr.resource_name = r.resource_name"
+                "name": "staging_system_account",
+                "alias": "sa"
             }
-        ],
-        "where": [
-            "sp.merged_into_person_id IS NULL"
         ]
     }
 }

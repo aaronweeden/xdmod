@@ -1,0 +1,43 @@
+{
+    "table_definition": {
+        "$ref": "${table_definition_dir}/common/staging/system-account.json#/table_definition"
+    },
+    "source_query": {
+        "records": {
+            "system_account_id": "uupr.union_user_pi_resource_id",
+            "resource_id": "r.resource_id",
+            "person_id": "sp.person_id",
+            "username": "uupr.union_user_pi_name"
+        },
+        "joins": [
+            {
+                "name": "staging_union_user_pi_resource",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "uupr"
+            },
+            {
+                "name": "staging_person",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "sp",
+                "on": "uupr.union_user_pi_resource_id = sp.initial_union_user_pi_resource_id"
+            },
+            {
+                "name": "staging_resource",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "r",
+                "on": "uupr.resource_name = r.resource_name"
+            },
+            {
+                "name": "staging_system_account",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "sa",
+                "type": "LEFT",
+                "on": "uupr.union_user_pi_resource_id = sa.system_account_id"
+            }
+        ],
+        "where": [
+            "sp.merged_into_person_id IS NULL",
+            "sa.system_account_id IS NULL"
+        ]
+    }
+}
