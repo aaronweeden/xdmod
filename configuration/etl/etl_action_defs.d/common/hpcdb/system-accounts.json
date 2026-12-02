@@ -5,7 +5,7 @@
     "source_query": {
         "records": {
             "system_account_id": "sa.system_account_id",
-            "resource_id": "sa.resource_id",
+            "resource_id": "r.resource_id",
             "person_id": "sa.person_id",
             "username": "sa.username",
             "ts": "UNIX_TIMESTAMP()"
@@ -15,6 +15,12 @@
                 "schema": "${SOURCE_SCHEMA}",
                 "name": "staging_system_account",
                 "alias": "sa"
+            },
+            {
+                "schema": "${SOURCE_SCHEMA}",
+                "name": "staging_resource",
+                "alias": "r",
+                "on": "sa.resource_name = r.resource_name"
             }
         ]
     }

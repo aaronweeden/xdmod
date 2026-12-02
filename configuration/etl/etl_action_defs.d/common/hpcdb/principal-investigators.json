@@ -4,7 +4,7 @@
     },
     "source_query": {
         "records": {
-            "person_id": "uup.union_user_pi_id",
+            "person_id": "sa.person_id",
             "request_id": "p.pi_id"
         },
         "joins": [
@@ -14,11 +14,16 @@
                 "alias": "p"
             },
             {
-                "type": "INNER",
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_union_user_pi",
-                "alias": "uup",
-                "on": "p.pi_name = uup.union_user_pi_name"
+                "name": "staging_pi_resource",
+                "alias": "pr",
+                "on": "p.pi_name = pr.pi_name"
+            },
+            {
+                "schema": "${SOURCE_SCHEMA}",
+                "name": "staging_system_account",
+                "alias": "sa",
+                "on": "pr.resource_name = sa.resource_name and p.pi_name = sa.username"
             }
         ]
     }

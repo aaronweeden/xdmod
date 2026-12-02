@@ -5,7 +5,7 @@
     "source_query": {
         "records": {
             "job_id": "j.id",
-            "person_id": "uup.union_user_pi_id",
+            "person_id": "sa.person_id",
             "resource_id": "r.resource_id",
             "allocation_breakdown_id": "upr.user_pi_resource_id",
             "allocation_id": "pr.pi_resource_id",
@@ -43,11 +43,11 @@
                 "alias": "j"
             },
             {
-                "name": "staging_union_user_pi",
+                "name": "staging_system_account",
                 "schema": "${SOURCE_SCHEMA}",
-                "alias": "uup",
+                "alias": "sa",
                 "type": "LEFT",
-                "on": "j.user_name = uup.union_user_pi_name"
+                "on": "j.resource_name = sa.resource_name AND j.user_name = sa.username"
             },
             {
                 "name": "staging_pi",

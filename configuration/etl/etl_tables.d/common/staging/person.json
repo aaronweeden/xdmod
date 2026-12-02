@@ -2,7 +2,6 @@
     "table_definition": {
         "name": "staging_person",
         "engine": "InnoDB",
-        "comment": "Staging table for people",
         "columns": [
             {
                 "name": "person_id",

@@ -5,9 +5,9 @@
     "source_query": {
         "records": {
             "system_account_id": "uupr.union_user_pi_resource_id",
-            "resource_id": "r.resource_id",
-            "person_id": "sp.person_id",
-            "username": "uupr.union_user_pi_name"
+            "resource_name": "uupr.resource_name",
+            "username": "uupr.union_user_pi_name",
+            "person_id": "sp.person_id"
         },
         "joins": [
             {
@@ -20,12 +20,6 @@
                 "schema": "${SOURCE_SCHEMA}",
                 "alias": "sp",
                 "on": "uupr.union_user_pi_resource_id = sp.initial_union_user_pi_resource_id"
-            },
-            {
-                "name": "staging_resource",
-                "schema": "${SOURCE_SCHEMA}",
-                "alias": "r",
-                "on": "uupr.resource_name = r.resource_name"
             },
             {
                 "name": "staging_system_account",
