@@ -7,7 +7,7 @@
             "storage_usage_id": "su.id",
             "resource_id": "r.resource_id",
             "mountpoint_id": "sm.mountpoint_id",
-            "person_id": "sp.person_id",
+            "person_id": "sa.person_id",
             "account_id": "p.pi_id",
             "allocation_id": "pr.pi_resource_id",
             "allocation_breakdown_id": "upr.user_pi_resource_id",
@@ -31,6 +31,12 @@
                 "name": "staging_storage_mountpoint",
                 "alias": "sm",
                 "on": "su.mountpoint_name = sm.path"
+            },
+            {
+                "schema": "${SOURCE_SCHEMA}",
+                "name": "staging_system_account",
+                "alias": "sa",
+                "on": "su.resource_name = sa.resource_name AND su.user_name = sa.username"
             },
             {
                 "type": "INNER",
@@ -65,12 +71,6 @@
                 "name": "staging_union_user_pi_resource",
                 "alias": "uupr",
                 "on": "su.user_name = uupr.union_user_pi_name AND su.resource_name = uupr.resource_name"
-            },
-            {
-                "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_person",
-                "alias": "sp",
-                "on": "uupr.union_user_pi_resource_id = sp.initial_union_user_pi_resource_id"
             }
 
         ],

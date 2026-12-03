@@ -308,9 +308,14 @@
             "definition_file": "storage/staging/union-user-pi-resource--user.json"
         },
         {
-            "name": "people",
-            "description": "Add new people mapped to new combinations of user/PI + resource",
+            "name": "person",
+            "description": "Add people for new resource+username combinations",
             "definition_file": "common/staging/person.json"
+        },
+        {
+            "name": "system-account",
+            "description": "Create mapping between resources+usernames and people",
+            "definition_file": "common/staging/system-account.json"
         },
         {
             "name": "user-pi-resource",
