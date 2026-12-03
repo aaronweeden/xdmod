@@ -92,20 +92,6 @@
     ],
     "jobs-cloud-import-users-openstack": [
       {
-          "name": "OpenStackStagingUserIngestor",
-          "description": "OpenStack cloud account data",
-          "class": "DatabaseIngestor",
-          "definition_file": "cloud_openstack/union_user_pi.json",
-          "endpoints": {
-              "destination": {
-                  "type" : "mysql",
-                  "name" : "Cloud DB",
-                  "config" : "datawarehouse",
-                  "schema": "mod_shredder"
-              }
-          }
-      },
-      {
           "name": "OpenStackCloudStagingUserResourceIngestor",
           "description": "OpenStack cloud account data",
           "class": "DatabaseIngestor",
