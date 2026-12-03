@@ -68,7 +68,7 @@
             },
             {
                 "schema": "${SOURCE_SCHEMA}",
-                "name": "staging_people",
+                "name": "staging_person",
                 "alias": "sp",
                 "on": "uupr.union_user_pi_resource_id = sp.union_user_pi_resource_id"
             }
