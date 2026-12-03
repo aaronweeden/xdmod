@@ -26,7 +26,7 @@
                 "schema": "${SOURCE_SCHEMA}",
                 "name": "staging_system_account",
                 "alias": "sa",
-                "on": "upr.pi_name = sa.username AND upr.resource_name = sa.resource_name"
+                "on": "upr.user_name = sa.username AND upr.resource_name = sa.resource_name"
             }
         ]
     }
