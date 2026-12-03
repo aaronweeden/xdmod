@@ -75,8 +75,7 @@
 
         ],
         "where": [
-            "su.id > COALESCE((SELECT MAX(storage_usage_id) FROM ${DESTINATION_SCHEMA}.hpcdb_storage_usage), 0)",
-            "sp.merged_into_person_id IS NULL"
+            "su.id > COALESCE((SELECT MAX(storage_usage_id) FROM ${DESTINATION_SCHEMA}.hpcdb_storage_usage), 0)"
         ]
     }
 }
